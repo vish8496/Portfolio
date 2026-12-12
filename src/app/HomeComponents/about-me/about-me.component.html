@@ -1,57 +1,86 @@
 <div class="section bg-dark-1">
+  <div class="deco deco-teal deco-drift" style="width:420px;height:420px;top:-120px;right:-120px"></div>
+  <div class="deco deco-purple deco-drift" style="width:360px;height:360px;bottom:-100px;left:-120px;animation-delay:-6s"></div>
+  <div class="shape shape-ring" style="top:14%;left:6%" appParallax="-0.12"></div>
+  <div class="shape shape-plus" style="top:30%;right:8%" appParallax="0.2"></div>
+  <div class="shape shape-dots" style="bottom:12%;right:4%" appParallax="-0.08"></div>
 
-  <!-- Section heading -->
   <div class="section-header reveal">
     <span class="section-tag">Get To Know</span>
-    <h2 class="section-bg-text">ABOUT</h2>
-    <h3 class="section-title">About Me</h3>
+    <h2 class="section-bg-text" appParallax="0" [parallaxX]="0.15">ABOUT</h2>
+    <h3 class="section-title" appSplitText>About Me</h3>
     <div class="section-line"></div>
   </div>
 
-  <!-- Bio + Info row -->
-  <div class="about-row">
-    <div class="bio-col reveal reveal-left delay-1">
-      <h2 class="bio-heading">I'm <span class="text-accent">{{ name }}</span>, a Web Developer</h2>
-      <p class="bio-text">{{ summary }}</p>
-      <a href="../../../assets/Resume/Vishal.pdf" download="" class="btn cv-btn">
-        <i class="bi bi-download me-2"></i> Download CV
-      </a>
-    </div>
-
-    <div class="info-col reveal reveal-right delay-2">
-      <ul class="info-list">
-        <li>
-          <span class="info-label"><i class="bi bi-person-fill"></i> Name</span>
-          <span class="info-value">{{ name }}</span>
-        </li>
-        <li>
-          <span class="info-label"><i class="bi bi-envelope-fill"></i> Email</span>
-          <span class="info-value">
-            <a href="mailto:{{email}}">{{ email }}</a>
-          </span>
-        </li>
-        <li>
-          <span class="info-label"><i class="bi bi-calendar-fill"></i> Age</span>
-          <span class="info-value">{{ age }}</span>
-        </li>
-        <li class="border-0">
-          <span class="info-label"><i class="bi bi-geo-alt-fill"></i> From</span>
-          <span class="info-value">{{ from }}</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Animated stats -->
-  <div class="stats-row">
-    <div class="stat-card reveal reveal-scale"
-         *ngFor="let stat of stats; let i = index"
-         [ngClass]="'delay-' + (i + 1)">
-      <div class="stat-number">
-        <span class="stat-val">{{ stat.current }}</span>{{ stat.suffix }}
+  <div class="about-grid">
+    <!-- Photo card -->
+    <div class="photo-col reveal reveal-left delay-1">
+      <div class="photo-card glow-border" appTilt [tiltMax]="10" [tiltScale]="1.02">
+        <div class="photo-frame">
+          <img src="assets/profle.JPG" [alt]="name" loading="lazy" />
+          <div class="photo-shade"></div>
+        </div>
+        <div class="photo-caption">
+          <span class="cap-name">{{ name }}</span>
+          <span class="cap-role">Senior Software Engineer</span>
+        </div>
       </div>
-      <div class="stat-label">{{ stat.label }}</div>
+      <div class="float-badge fb-exp">
+        <span class="fb-num">{{ expYears }}+</span>
+        <span class="fb-label">Years of<br>Experience</span>
+      </div>
+      <div class="float-badge fb-work">
+        <i class="bi bi-lightning-charge-fill"></i>
+        <span class="fb-label">Open to<br>new roles</span>
+      </div>
+      <div class="photo-orbit" aria-hidden="true"><span></span></div>
+    </div>
+
+    <!-- Bio -->
+    <div class="bio-col">
+      <p class="bio-kicker reveal reveal-right delay-1"><i class="bi bi-stars"></i> Hello there</p>
+      <h2 class="bio-heading reveal reveal-right delay-2">
+        I'm <span class="gradient-text">{{ name }}</span>, I craft fast, elegant
+        <span class="underline-draw">web experiences</span>.
+      </h2>
+      <p class="bio-text reveal reveal-right delay-3">{{ summary }}</p>
+
+      <div class="info-grid">
+        @for (it of info; track it; let i = $index) {
+          <div class="info-chip reveal reveal-scale" [ngClass]="'delay-' + (i + 3)">
+            <span class="chip-icon"><i class="bi" [ngClass]="it.icon"></i></span>
+            <span class="chip-body">
+              <span class="chip-label">{{ it.label }}</span>
+              @if (it.href) {
+                <a class="chip-value" [href]="it.href">{{ it.value }}</a>
+              } @else {
+                <span class="chip-value">{{ it.value }}</span>
+              }
+            </span>
+          </div>
+        }
+      </div>
+
+      <div class="bio-actions reveal delay-6">
+        <a href="assets/Resume/Vishal.pdf" download class="cv-btn" appMagnetic>
+          <i class="bi bi-download"></i> Download CV
+        </a>
+        <a href="#section6" class="talk-link">Let's talk <i class="bi bi-arrow-right"></i></a>
+      </div>
     </div>
   </div>
 
+  <!-- Stats -->
+  <div class="stats-row">
+    @for (stat of stats; track stat; let i = $index) {
+      <div class="stat-card glow-border reveal reveal-flip"
+        [ngClass]="'delay-' + (i + 1)" appTilt [tiltMax]="14" [tiltScale]="1.04">
+        <span class="stat-icon"><i class="bi" [ngClass]="stat.icon"></i></span>
+        <div class="stat-number">
+          <span class="stat-val">{{ stat.current }}</span>{{ stat.suffix }}
+        </div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    }
+  </div>
 </div>

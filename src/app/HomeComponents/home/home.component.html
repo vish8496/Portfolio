@@ -1,31 +1,27 @@
-<div (scroll)="onSectionChange($event)">
-  <div #section1  id="section1" class="section">
-    <app-welcome></app-welcome>
-  </div>
-  <div #section2 id="section2" class="section">
-    <app-about-me></app-about-me>
-  </div>
-  <div #section3 id="section3" class="section">
-    <app-what-ido></app-what-ido>
-  </div>
-  <div #section4 id="section4" class="section">
-    <app-resume></app-resume>
-  </div>
-  <div #section5 id="section5" class="section">
-    <app-portfolio></app-portfolio>
-  </div>
-  <div #section6 id="section6" class="section">
-    <app-contact></app-contact>
-  </div>
+<div id="section1" class="section-wrap"><app-welcome></app-welcome></div>
+<div id="section2" class="section-wrap"><app-about-me></app-about-me></div>
+<div id="section3" class="section-wrap"><app-what-ido></app-what-ido></div>
+<div id="section4" class="section-wrap"><app-resume></app-resume></div>
+<div id="section5" class="section-wrap"><app-portfolio></app-portfolio></div>
+<div id="section6" class="section-wrap"><app-contact></app-contact></div>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span class="footer-name">Vishal E</span>
-      <span class="footer-sep">·</span>
-      <span class="footer-copy">© {{year}} All rights reserved</span>
-      <span class="footer-sep">·</span>
-      <span class="footer-stack">Built with <span class="stack-pill">Angular</span> <span class="stack-pill">.Net Core</span></span>
+<footer class="site-footer">
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      @for (_ of [0,1]; track _) {
+        <span>
+          LET'S BUILD SOMETHING GREAT <i class="bi bi-asterisk"></i>
+          ANGULAR <i class="bi bi-asterisk"></i> .NET CORE <i class="bi bi-asterisk"></i>
+          AZURE <i class="bi bi-asterisk"></i> SQL SERVER <i class="bi bi-asterisk"></i>
+        </span>
+      }
     </div>
-  </footer>
-</div>
+  </div>
+  <div class="footer-inner">
+    <span class="footer-name">Vishal E</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-copy">© {{year}} All rights reserved</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-stack">Built with <span class="stack-pill">Angular</span> <span class="stack-pill">.Net Core</span></span>
+  </div>
+</footer>

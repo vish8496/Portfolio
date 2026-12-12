@@ -5,9 +5,10 @@ import { experience } from 'src/app/Models/experience';
 import { skills } from 'src/app/Models/skills';
 
 @Component({
-  selector: 'app-resume',
-  templateUrl: './resume.component.html',
-  styleUrls: ['./resume.component.scss']
+    selector: 'app-resume',
+    templateUrl: './resume.component.html',
+    styleUrls: ['./resume.component.scss'],
+    standalone: false
 })
 export class ResumeComponent implements AfterViewInit {
   colleges: college[];

@@ -1,21 +1,52 @@
 <div class="section bg-dark-2">
+  <div class="deco deco-purple deco-drift" style="width:460px;height:460px;top:10%;left:-180px"></div>
+  <div class="deco deco-orange deco-drift" style="width:340px;height:340px;bottom:-80px;right:-100px;animation-delay:-8s"></div>
+  <div class="shape shape-square" style="top:12%;right:10%" appParallax="0.18"></div>
+  <div class="shape shape-ring" style="bottom:18%;left:4%" appParallax="-0.15"></div>
+  <div class="shape shape-plus" style="top:45%;left:48%" appParallax="0.3"></div>
+
 
   <div class="section-header reveal">
     <span class="section-tag">My Expertise</span>
-    <h2 class="section-bg-text">SERVICES</h2>
-    <h3 class="section-title">What I Do</h3>
+    <h2 class="section-bg-text" appParallax="0" [parallaxX]="-0.15">SERVICES</h2>
+    <h3 class="section-title" appSplitText>What I Do</h3>
     <div class="section-line"></div>
   </div>
 
   <div class="services-grid">
-    <div class="service-card reveal reveal-scale" *ngFor="let s of services; let i = index"
-         [ngClass]="'delay-' + (i + 1)">
-      <span class="service-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
-      <div class="service-icon-wrap">
-        <i class="{{ s.icon }}"></i>
+    @for (s of services; track s; let i = $index) {
+      <div class="service-card glow-border reveal reveal-flip"
+        [ngClass]="'delay-' + (i + 1)" appTilt [tiltMax]="8">
+        <span class="service-num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+        <div class="service-icon-wrap">
+          <span class="icon-blob"></span>
+          <i class="{{ s.icon }}"></i>
+        </div>
+        <h4 class="service-title">{{ s.title }}</h4>
+        <p class="service-desc">{{ s.information }}</p>
+        <span class="service-more">Learn more <i class="bi bi-arrow-right"></i></span>
       </div>
-      <h4 class="service-title">{{ s.title }}</h4>
-      <p class="service-desc">{{ s.information }}</p>
+    }
+  </div>
+
+  <div class="playground reveal reveal-blur delay-2">
+    <div class="playground-head">
+      <div>
+        <h4 class="playground-title"><i class="bi bi-arrows-move"></i> Tech Playground</h4>
+        <p class="playground-sub">Grab any chip and move it around — rearrange my stack however you like.</p>
+      </div>
+      <button class="reset-btn" (click)="reset()" appMagnetic>
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+    </div>
+    <div class="chip-field">
+      @for (k of [resetKey]; track k) {
+        @for (t of techStack; track t; let i = $index) {
+          <span class="chip" appDraggable [style.--i]="i">
+            {{ t }}
+          </span>
+        }
+      }
     </div>
   </div>
 

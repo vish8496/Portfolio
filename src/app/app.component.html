@@ -1,13 +1,44 @@
+@if (!preloaderGone) {
+  <div class="preloader" [class.preloader--done]="loaded" aria-hidden="true">
+    <div class="pl-curtain pl-c1"></div>
+    <div class="pl-curtain pl-c2"></div>
+    <div class="pl-inner">
+      <svg class="pl-mark" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="plGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#20c997"/>
+            <stop offset="55%" stop-color="#6161c7"/>
+            <stop offset="100%" stop-color="#e8823a"/>
+          </linearGradient>
+        </defs>
+        <circle class="pl-ring" cx="60" cy="60" r="54"/>
+        <path class="pl-v" d="M34 38 L60 86 L86 38"/>
+      </svg>
+      <div class="pl-name"><span>V</span><span>i</span><span>s</span><span>h</span><span>a</span><span>l</span><span>&nbsp;</span><span>E</span></div>
+      <div class="pl-count">{{ loadPct }}<small>%</small></div>
+    </div>
+  </div>
+}
 
+<app-scene3d></app-scene3d>
+
+<div class="scroll-progress"><span #progress class="scroll-progress-bar"></span></div>
+
+<div #cursor class="cursor-ring" aria-hidden="true"></div>
+<div #cursorDot class="cursor-dot" aria-hidden="true"></div>
 
 <app-nav-mob></app-nav-mob>
-<notifier-container></notifier-container>
+<app-toasts></app-toasts>
 
 <div class="side-header">
-  <div class="nav-content bg-nav">
+  <aside class="nav-content">
     <app-nav-bar></app-nav-bar>
-  </div>
-  <div class="content">
+  </aside>
+  <main class="content">
     <app-home></app-home>
-  </div>
+  </main>
 </div>
+
+<button class="to-top" [class.to-top--show]="showTop" (click)="scrollTop()" aria-label="Back to top" appMagnetic>
+  <i class="bi bi-arrow-up"></i>
+</button>

@@ -1,31 +1,41 @@
 <div class="section bg-dark-1">
+  <div class="deco deco-teal deco-drift" style="width:500px;height:500px;bottom:-200px;left:20%"></div>
+  <div class="deco deco-purple deco-drift" style="width:380px;height:380px;top:-80px;right:-120px;animation-delay:-4s"></div>
+  <div class="shape shape-plus" style="top:18%;left:7%" appParallax="0.2"></div>
+  <div class="shape shape-ring" style="bottom:10%;right:5%" appParallax="-0.15"></div>
+
 
   <div class="section-header reveal">
     <span class="section-tag">Let's Talk</span>
-    <h2 class="section-bg-text">CONTACT</h2>
-    <h3 class="section-title">Get In Touch</h3>
+    <h2 class="section-bg-text" appParallax="0" [parallaxX]="0.15">CONTACT</h2>
+    <h3 class="section-title" appSplitText>Get In Touch</h3>
     <div class="section-line"></div>
+  </div>
+
+  <div class="cta-block reveal reveal-blur">
+    <h2 class="cta-title">Have a project in mind?<br><span class="gradient-text">Let's build it together.</span></h2>
+    <p class="cta-sub">I usually reply within a day. Drop a message below or email me directly.</p>
   </div>
 
   <div class="contact-layout">
 
     <!-- Info cards -->
     <div class="contact-info">
-      <div class="info-card reveal reveal-left delay-1">
+      <div appTilt [tiltMax]="8" class="info-card glow-border reveal reveal-left delay-1">
         <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
         <div>
           <p class="info-card-label">Email</p>
-          <p class="info-card-value">vishalsmg97@gmail.com</p>
+          <p class="info-card-value">vishalsmg97&#64;gmail.com</p>
         </div>
       </div>
-      <div class="info-card reveal reveal-left delay-2">
+      <div appTilt [tiltMax]="8" class="info-card glow-border reveal reveal-left delay-2">
         <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
         <div>
           <p class="info-card-label">Location</p>
           <p class="info-card-value">Karnataka, India</p>
         </div>
       </div>
-      <div class="info-card reveal reveal-left delay-3">
+      <div appTilt [tiltMax]="8" class="info-card glow-border reveal reveal-left delay-3">
         <div class="info-icon"><i class="bi bi-briefcase-fill"></i></div>
         <div>
           <p class="info-card-label">Status</p>
@@ -35,24 +45,30 @@
     </div>
 
     <!-- Form -->
-    <div class="contact-form-wrap reveal reveal-right delay-2">
-      <form [formGroup]="FormData" #formDirective="ngForm" (ngSubmit)="onSubmit(FormData)">
+    <div class="contact-form-wrap glow-border reveal reveal-right delay-2">
+      <span class="form-glow" aria-hidden="true"></span>
+      <form [formGroup]="FormData" #formDirective="ngForm" (ngSubmit)="onSubmit(FormData)" novalidate>
         <div class="form-row-2">
           <div class="field-wrap">
-            <input type="text" class="field" placeholder="Your Name"
-                   name="name" formControlName="name">
+            <input id="cf-name" type="text" class="field" placeholder=" " name="name" formControlName="name" autocomplete="name">
+            <label for="cf-name"><i class="bi bi-person"></i> Your Name</label>
           </div>
           <div class="field-wrap">
-            <input type="email" class="field" placeholder="Your Email"
-                   name="email" formControlName="email">
+            <input id="cf-email" type="email" class="field" placeholder=" " name="email" formControlName="email" autocomplete="email">
+            <label for="cf-email"><i class="bi bi-at"></i> Your Email</label>
           </div>
         </div>
         <div class="field-wrap">
-          <textarea rows="5" class="field" placeholder="Your message…"
-                    name="message" formControlName="message"></textarea>
+          <textarea id="cf-msg" rows="5" class="field" placeholder=" " name="message" formControlName="message"></textarea>
+          <label for="cf-msg"><i class="bi bi-chat-left-text"></i> Your message…</label>
         </div>
-        <button type="submit" class="send-btn">
-          <i class="bi bi-send-fill me-2"></i> Send Message
+        <button type="submit" class="send-btn" [class.sending]="sending" [disabled]="sending" appMagnetic [magneticStrength]="0.25">
+          @if (!sending) {
+            <i class="bi bi-send-fill me-2 send-icon"></i> Send Message
+          }
+          @if (sending) {
+            <span class="spinner"></span> Sending…
+          }
           <span class="btn-shine"></span>
         </button>
       </form>

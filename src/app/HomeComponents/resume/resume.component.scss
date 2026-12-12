@@ -1,4 +1,4 @@
-.section { padding: 6rem 4rem; background-color: #0c1528; position: relative; overflow: hidden;
+.section { padding: clamp(4.5rem, 9vw, 7rem) clamp(1.25rem, 5vw, 4.5rem); background-color: #0c1528; position: relative; overflow: hidden;
   &::before {
     content: ''; position: absolute; inset: 0;
     background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(255,255,255,0.01) 60px, rgba(255,255,255,0.01) 61px), repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(255,255,255,0.01) 60px, rgba(255,255,255,0.01) 61px);
@@ -79,14 +79,6 @@
 
 .skill-item {
   margin-bottom: 0.3rem;
-  &:nth-child(1)  { animation: skill-enter 0.5s 0.05s ease both; }
-  &:nth-child(2)  { animation: skill-enter 0.5s 0.10s ease both; }
-  &:nth-child(3)  { animation: skill-enter 0.5s 0.15s ease both; }
-  &:nth-child(4)  { animation: skill-enter 0.5s 0.20s ease both; }
-  &:nth-child(5)  { animation: skill-enter 0.5s 0.25s ease both; }
-  &:nth-child(6)  { animation: skill-enter 0.5s 0.30s ease both; }
-  &:nth-child(7)  { animation: skill-enter 0.5s 0.35s ease both; }
-  &:nth-child(8)  { animation: skill-enter 0.5s 0.40s ease both; }
 }
 @keyframes skill-enter {
   from { transform: translateX(-15px); opacity: 0; }
@@ -110,4 +102,85 @@
 @keyframes shimmer-slide {
   0%   { background-position: 0%   center; }
   100% { background-position: 300% center; }
+}
+
+/* ── Timeline rail that draws on reveal ── */
+.timeline { position: relative; padding-left: 1.6rem; opacity: 1 !important; transform: none !important; }
+.timeline::before {
+  content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, #20c997, #6161c7, #e8823a);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 1.4s .2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline.visible::before { transform: scaleY(1); }
+.timeline-dot {
+  display: block; position: absolute; left: calc(-1.6rem + 0px); top: 1.3rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #060d1a; border: 2px solid #20c997; z-index: 2;
+  box-shadow: 0 0 0 4px rgba(32,201,151,0.12);
+}
+.timeline-item:last-child .timeline-dot::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #20c997;
+  animation: dot-ping 2s ease-out infinite;
+}
+.timeline-item:hover .timeline-dot { background: #20c997; }
+.timeline-card { border-radius: 14px; border-left-width: 1px; }
+
+.skill-bar { position: relative; }
+.skill-bar::after {
+  content: ''; position: absolute; right: -1px; top: 50%; width: 10px; height: 10px; margin-top: -5px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 10px #20c997, 0 0 20px #20c997;
+  opacity: 0; transition: opacity .4s 1.2s;
+}
+.bars-visible .skill-bar::after { opacity: 1; }
+.skill-bar-bg { overflow: visible; height: 6px; }
+.skill-item { padding: 0.6rem 0.8rem; border-radius: 10px; transition: background .3s; &:hover { background: rgba(255,255,255,0.025); } }
+
+/* ── Premium timeline cards ── */
+.timeline-card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)) !important;
+  border-left: 1px solid rgba(255,255,255,0.06) !important;
+  padding: 1.3rem 1.5rem !important;
+}
+.timeline-item:last-child .timeline-card {
+  background: linear-gradient(160deg, rgba(32,201,151,0.10), rgba(97,97,199,0.05)) !important;
+  border-color: rgba(32,201,151,0.25) !important;
+}
+.timeline-item:last-child .timeline-date::after {
+  content: 'NOW'; margin-left: 0.5rem; padding: 0 0.4rem; border-radius: 6px;
+  background: #060d1a; color: #20c997; font-size: 0.55rem;
+}
+
+/* ── Circular skill gauges ── */
+.skills-grid {
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+  gap: clamp(0.8rem, 2vw, 1.4rem) !important;
+}
+.skill-ring-card {
+  position: relative; border-radius: 22px; padding: 1.6rem 1rem 1.3rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  &:hover .ring-fill { filter: drop-shadow(0 0 10px rgba(32,201,151,0.8)); }
+  &:hover .ring-name { color: #fff; }
+}
+.ring { width: 110px; height: 110px; transform: rotate(-90deg); overflow: visible; }
+.ring-track { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 8; }
+.ring-fill {
+  fill: none; stroke-width: 8; stroke-linecap: round;
+  stroke-dasharray: 314; stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1), filter .4s;
+  filter: drop-shadow(0 0 5px rgba(32,201,151,0.45));
+}
+.ring-center {
+  position: absolute; top: 1.6rem; left: 50%; translate: -50% 0;
+  width: 110px; height: 110px; display: grid; place-items: center;
+}
+.ring-pct {
+  font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; color: #fff;
+  small { font-size: 0.8rem; color: #20c997; margin-left: 1px; }
+}
+.ring-name {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: rgba(255,255,255,0.7);
+  text-align: center; transition: color .3s;
 }

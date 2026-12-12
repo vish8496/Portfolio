@@ -64,8 +64,13 @@ export class constant {
     },
     {
       company: "Optum",
-      date: "oct/2022 - present",
+      date: "oct/2022 - mar/2024",
       designation: "Software Engineer"
+    },
+    {
+      company: "Optum",
+      date: "apr/2024 - present",
+      designation: "Senior Software Engineer"
     }
   ];
 
@@ -99,6 +104,8 @@ export class constant {
   public static projects: Project[] = [
 {
   name:"BlocDrive",
+  category: "Blockchain · Cloud Storage",
+  description: "Online storage on blockchain: store, restore, share and organise files, with built-in chat and object requests.",
   mainImage: "assets/Blocdrive/Blocdrive1.png",
   Images: ["assets/Blocdrive/Blocdrive1.png",
   "assets/Blocdrive/Blocdrive2.png",
@@ -109,11 +116,15 @@ export class constant {
 },
 {
   name:"Job Zone",
+  category: "Careers Platform",
+  description: "An interactive job platform that connects job seekers with recruiters.",
   mainImage: "assets/Jobzone/Jobzone.png",
   Images: ["assets/Jobzone/Jobzone.png"]
 },
 {
   name:"Srichid Academy",
+  category: "E-Learning",
+  description: "A learning portal built around transforming careers through knowledge and learning.",
   mainImage: "assets/Academy/Academy1.png",
   Images: ["assets/Academy/Academy1.png",
   "assets/Academy/Academy2.png",
@@ -122,6 +133,8 @@ export class constant {
 },
 {
   name:"Haspit",
+  category: "Web Platform",
+  description: "A product website focused on protecting personal information and activity from cyber-attacks and theft.",
   mainImage: "assets/Haspit/Haspit1.png",
   Images: ["assets/Haspit/Haspit1.png",
   "assets/Haspit/Haspit2.png",

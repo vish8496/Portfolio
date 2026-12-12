@@ -12,78 +12,40 @@ import { PortfolioComponent } from './HomeComponents/portfolio/portfolio.compone
 import { ResumeComponent } from './HomeComponents/resume/resume.component';
 import { ContactComponent } from './HomeComponents/contact/contact.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {MatCardModule} from '@angular/material/card';
-import {MatTabsModule} from '@angular/material/tabs';
 import { NavMobComponent } from './nav-bar/nav-mob/nav-mob.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { NotifierModule, NotifierOptions } from 'angular-notifier'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { TiltDirective } from './Directives/tilt.directive';
+import { MagneticDirective } from './Directives/magnetic.directive';
+import { DraggableDirective } from './Directives/draggable.directive';
+import { RevealDirective } from './Directives/reveal.directive';
+import { SplitTextDirective } from './Directives/split-text.directive';
+import { ParallaxDirective } from './Directives/parallax.directive';
+import { Scene3dComponent } from './scene3d/scene3d.component';
+import { ToastsComponent } from './toasts/toasts.component';
 
-const customNotifierOptions: NotifierOptions = {
-  position: {
-		horizontal: {
-			position: 'right',
-			distance: 12
-		},
-		vertical: {
-			position: 'top',
-			distance: 12,
-			gap: 10
-		}
-	},
-  theme: 'material',
-  behaviour: {
-    autoHide: 5000,
-    onClick: 'hide',
-    onMouseover: 'pauseAutoHide',
-    showDismissButton: true,
-    stacking: 4
-  },
-  animations: {
-    enabled: true,
-    show: {
-      preset: 'slide',
-      speed: 300,
-      easing: 'ease'
-    },
-    hide: {
-      preset: 'fade',
-      speed: 300,
-      easing: 'ease',
-      offset: 50
-    },
-    shift: {
-      speed: 300,
-      easing: 'ease'
-    },
-    overlap: 150
-  }
-};
-
-@NgModule({
-  declarations: [
-    AppComponent,
-    NavBarComponent,
-    HomeComponent,
-    WelcomeComponent,
-    AboutMeComponent,
-    WhatIDoComponent,
-    PortfolioComponent,
-    ResumeComponent,
-    ContactComponent,
-    NavMobComponent,
-  ],
-  imports: [
-    BrowserModule,
-    ReactiveFormsModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    MatCardModule,
-    MatTabsModule,
-    HttpClientModule,
-    NotifierModule.withConfig(customNotifierOptions)
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        NavBarComponent,
+        HomeComponent,
+        WelcomeComponent,
+        AboutMeComponent,
+        WhatIDoComponent,
+        PortfolioComponent,
+        ResumeComponent,
+        ContactComponent,
+        NavMobComponent,
+        TiltDirective,
+        MagneticDirective,
+        DraggableDirective,
+        RevealDirective,
+        SplitTextDirective,
+        ParallaxDirective,
+        Scene3dComponent,
+        ToastsComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        ReactiveFormsModule,
+        BrowserAnimationsModule,
+        AppRoutingModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }

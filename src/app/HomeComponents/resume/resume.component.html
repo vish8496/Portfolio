@@ -1,9 +1,15 @@
 <div class="section bg-dark-1">
+  <div class="deco deco-teal deco-drift" style="width:400px;height:400px;top:20%;right:-160px"></div>
+  <div class="deco deco-purple deco-drift" style="width:380px;height:380px;bottom:5%;left:-150px;animation-delay:-5s"></div>
+  <div class="shape shape-dots" style="top:10%;left:5%" appParallax="0.1"></div>
+  <div class="shape shape-plus" style="top:52%;right:5%" appParallax="-0.2"></div>
+  <div class="shape shape-square" style="bottom:8%;left:46%" appParallax="0.15"></div>
+
 
   <div class="section-header reveal">
     <span class="section-tag">My Background</span>
-    <h2 class="section-bg-text">RESUME</h2>
-    <h3 class="section-title">Resume</h3>
+    <h2 class="section-bg-text" appParallax="0" [parallaxX]="0.15">RESUME</h2>
+    <h3 class="section-title" appSplitText>Resume</h3>
     <div class="section-line"></div>
   </div>
 
@@ -11,34 +17,36 @@
     <!-- Education -->
     <div class="resume-col">
       <h4 class="col-heading reveal reveal-left delay-1"><i class="bi bi-mortarboard-fill"></i> Education</h4>
-      <div class="timeline">
-        <div class="timeline-item reveal reveal-left"
-             *ngFor="let c of colleges; let i = index"
-             [ngClass]="'delay-' + (i + 1)">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">{{ c.date }}</span>
-            <h5 class="timeline-role">{{ c.course }}</h5>
-            <p class="timeline-org">{{ c.name }}</p>
+      <div class="timeline reveal">
+        @for (c of colleges; track c; let i = $index) {
+          <div class="timeline-item reveal reveal-left"
+            [ngClass]="'delay-' + (i + 1)">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glow-border" appTilt [tiltMax]="6" [tiltScale]="1.01">
+              <span class="timeline-date">{{ c.date }}</span>
+              <h5 class="timeline-role">{{ c.course }}</h5>
+              <p class="timeline-org">{{ c.name }}</p>
+            </div>
           </div>
-        </div>
+        }
       </div>
     </div>
 
     <!-- Experience -->
     <div class="resume-col">
       <h4 class="col-heading reveal reveal-right delay-1"><i class="bi bi-briefcase-fill"></i> Experience</h4>
-      <div class="timeline">
-        <div class="timeline-item reveal reveal-right"
-             *ngFor="let e of experinces; let i = index"
-             [ngClass]="'delay-' + (i + 1)">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-date">{{ e.date }}</span>
-            <h5 class="timeline-role">{{ e.designation }}</h5>
-            <p class="timeline-org">{{ e.company }}</p>
+      <div class="timeline reveal">
+        @for (e of experinces; track e; let i = $index) {
+          <div class="timeline-item reveal reveal-right"
+            [ngClass]="'delay-' + (i + 1)">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glow-border" appTilt [tiltMax]="6" [tiltScale]="1.01">
+              <span class="timeline-date">{{ e.date }}</span>
+              <h5 class="timeline-role">{{ e.designation }}</h5>
+              <p class="timeline-org">{{ e.company }}</p>
+            </div>
           </div>
-        </div>
+        }
       </div>
     </div>
   </div>
@@ -47,17 +55,30 @@
   <div class="skills-section" [class.bars-visible]="barsVisible">
     <h4 class="col-heading reveal"><i class="bi bi-bar-chart-fill"></i> Skills</h4>
     <div class="skills-grid">
-      <div class="skill-item reveal" *ngFor="let s of skills; let i = index"
-           [ngClass]="'delay-' + ((i % 3) + 1)">
-        <div class="skill-header">
-          <span class="skill-name">{{ s.skill }}</span>
-          <span class="skill-pct">{{ s.percentage }}%</span>
-        </div>
-        <div class="skill-bar-bg">
-          <div class="skill-bar" [style.width.%]="barsVisible ? s.percentage : 0"></div>
-        </div>
+      @for (s of skills; track s; let i = $index) {
+        <div class="skill-ring-card glow-border reveal reveal-scale"
+          [ngClass]="'delay-' + ((i % 4) + 1)" appTilt [tiltMax]="12" [tiltScale]="1.04">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient [attr.id]="'rg' + i" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#20c997"/>
+                <stop offset="60%" stop-color="#5eead4"/>
+                <stop offset="100%" stop-color="#e8823a"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50"
+              [attr.stroke]="'url(#rg' + i + ')'"
+              [style.strokeDashoffset]="barsVisible ? 314 - (314 * +s.percentage / 100) : 314"
+              [style.transitionDelay]="(i * 0.12) + 's'"/>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct">{{ barsVisible ? s.percentage : 0 }}<small>%</small></span>
+            </div>
+            <span class="ring-name">{{ s.skill }}</span>
+          </div>
+        }
       </div>
     </div>
-  </div>
 
-</div>
+  </div>

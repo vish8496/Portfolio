@@ -1,4 +1,4 @@
-.section { padding: 6rem 4rem; background-color: #0c1528; position: relative; overflow: hidden; }
+.section { padding: clamp(4.5rem, 9vw, 7rem) clamp(1.25rem, 5vw, 4.5rem); background-color: #0c1528; position: relative; overflow: hidden; }
 
 .section-header { text-align: center; margin-bottom: 4rem; position: relative; }
 .section-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.30em; text-transform: uppercase; color: #20c997; display: block; margin-bottom: 0.6rem; animation: tag-glow 3s ease-in-out infinite; }
@@ -16,9 +16,6 @@
   background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06);
   border-radius: 14px; padding: 1.1rem 1.3rem;
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  &:nth-child(1) { animation: slide-l 0.6s 0.1s ease both; }
-  &:nth-child(2) { animation: slide-l 0.6s 0.25s ease both; }
-  &:nth-child(3) { animation: slide-l 0.6s 0.4s ease both; }
   &:hover { background: rgba(32,201,151,0.06); border-color: rgba(32,201,151,0.3); transform: translateX(6px); box-shadow: 0 10px 30px rgba(32,201,151,0.12); .info-icon { transform: scale(1.1) rotate(-8deg); box-shadow: 0 0 20px rgba(32,201,151,0.4); } }
 }
 @keyframes slide-l { from { transform: translateX(-25px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -32,7 +29,6 @@
 .contact-form-wrap {
   background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06);
   border-radius: 18px; padding: 2rem; position: relative; overflow: hidden;
-  animation: slide-r 0.7s 0.2s ease both;
   &::before { content: ''; position: absolute; bottom: -50px; right: -50px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(32,201,151,0.07) 0%, transparent 70%); border-radius: 50%; animation: blob 5s ease-in-out infinite; }
 }
 @keyframes slide-r { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -62,3 +58,64 @@
   &:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 40px rgba(32,201,151,0.45); .btn-shine { left: 130%; } }
 }
 @keyframes btn-grad { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ── Floating labels ── */
+.field-wrap { position: relative; }
+.field { padding: 1.25rem 1rem 0.55rem; }
+.field-wrap label {
+  position: absolute; left: 1rem; top: 0.95rem; pointer-events: none;
+  font-size: 0.88rem; color: rgba(255,255,255,0.35);
+  transition: all .25s cubic-bezier(0.22,1,0.36,1);
+  i { margin-right: 0.3rem; }
+}
+.field:focus + label, .field:not(:placeholder-shown) + label {
+  top: 0.35rem; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: #20c997;
+}
+.field.ng-invalid.ng-touched + label { color: #e74c3c; }
+
+.contact-form-wrap { @media (max-width: 600px) { padding: 1.25rem; } }
+.form-glow {
+  position: absolute; top: -40%; left: -20%; width: 60%; height: 80%; pointer-events: none;
+  background: radial-gradient(circle, rgba(97,97,199,0.12), transparent 70%);
+  animation: glow-roam 12s ease-in-out infinite alternate;
+}
+@keyframes glow-roam { to { transform: translate(120%, 90%); } }
+
+.send-btn {
+  &:disabled { cursor: progress; opacity: 0.85; }
+  &:hover .send-icon { animation: plane 0.8s ease forwards; }
+  @media (max-width: 600px) { width: 100%; justify-content: center; }
+}
+@keyframes plane {
+  40% { transform: translate(14px, -10px) rotate(10deg); opacity: 0; }
+  41% { transform: translate(-14px, 10px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%; margin-right: 0.4rem;
+  border: 2px solid rgba(6,13,26,0.3); border-top-color: #060d1a;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.info-card { position: relative; overflow: hidden; }
+
+/* ── CTA headline ── */
+.cta-block { text-align: center; max-width: 760px; margin: -1.5rem auto clamp(2.5rem, 5vw, 3.5rem); }
+.cta-title {
+  font-family: 'Playfair Display', serif; font-weight: 900; color: #fff; line-height: 1.15;
+  font-size: clamp(1.8rem, 4.2vw, 3.2rem); margin: 0 0 1rem;
+}
+.cta-sub { color: rgba(255,255,255,0.5); font-size: 0.95rem; margin: 0; }
+
+.contact-layout { gap: clamp(1.25rem, 3vw, 2.5rem) !important; }
+.info-card {
+  border-radius: 18px !important; padding: 1.2rem 1.4rem !important;
+  background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)) !important;
+}
+.contact-form-wrap {
+  border-radius: 24px !important; padding: clamp(1.25rem, 3vw, 2.4rem) !important;
+  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)) !important;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+}
+.field { border-radius: 14px !important; background: rgba(6,13,26,0.5) !important; }
+.field:focus { background: rgba(32,201,151,0.05) !important; }
